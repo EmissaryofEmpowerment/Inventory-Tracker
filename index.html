@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inventory Tracker</title>
+<link rel="stylesheet" href="inventory_tracker.css">
+</head>
+<body>
+<main>
+  <h1>Inventory Tracker</h1>
+  <p class="intro">Choose an item, enter the quantity and your name. Changes are saved automatically and shared with everyone using this page.</p>
+
+  <section class="panel" aria-labelledby="inventory-heading">
+    <h2 id="inventory-heading">Inventory item</h2>
+    <label for="sortOrder">Sort items</label>
+    <select id="sortOrder">
+      <option value="asc">Alphabetical: A to Z</option>
+      <option value="desc">Alphabetical: Z to A</option>
+    </select>
+    <label for="itemSelect">Choose an item <span aria-hidden="true">*</span></label>
+    <select id="itemSelect" required>
+      <option value="">Loading inventory…</option>
+    </select>
+    <div id="itemPreview" class="item-preview hidden">
+      <img id="itemImage" alt="">
+      <div><strong id="itemName"></strong><div id="itemDescription" class="muted"></div></div>
+    </div>
+    <p id="loadStatus" class="status" role="status" aria-live="polite">Connecting to shared inventory…</p>
+  </section>
+
+  <section id="entryPanel" class="panel hidden" aria-labelledby="entry-heading">
+    <h2 id="entry-heading">Inventory entry</h2>
+    <form id="entryForm">
+      <label for="quantity">Quantity <span aria-hidden="true">*</span></label>
+      <div class="row">
+        <input id="quantity" name="quantity" type="number" min="0" max="100000000" step="1" inputmode="numeric" required placeholder="Enter a whole number">
+        <span class="muted">Use the arrows or type a number</span>
+      </div>
+      <label for="quantitySlider">Or adjust quantity with the slider</label>
+      <input id="quantitySlider" type="range" min="0" max="1000" step="1" value="0">
+      <div class="muted">Slider range: 0–1,000. For larger quantities, type the number above.</div>
+
+      <label for="person">Your name <span aria-hidden="true">*</span></label>
+      <input id="person" name="person" type="text" autocomplete="name" required placeholder="Enter your name">
+
+      <label for="entryDate">Date (today)</label>
+      <input id="entryDate" type="text" readonly aria-readonly="true">
+
+      <p id="saveStatus" class="status" role="status" aria-live="polite">Complete the required fields to save this entry.</p>
+    </form>
+  </section>
+
+  <section class="panel" aria-labelledby="admin-heading">
+    <div class="row">
+      <div><h2 id="admin-heading">Administrator</h2><p class="muted">Manage the shared item list and item pictures.</p></div>
+    </div>
+    <div id="adminLogin">
+      <label for="adminPassword">Administrator password</label>
+      <div class="row">
+        <input id="adminPassword" type="password" autocomplete="current-password" placeholder="Password">
+        <button id="loginButton" type="button">Sign in</button>
+      </div>
+      <p id="loginStatus" class="status" role="status"></p>
+    </div>
+    <div id="adminPanel" class="admin-tools hidden" hidden>
+      <h3>Add an inventory item</h3>
+      <div class="admin-grid">
+        <div><label for="newItemName">Brand</label><input id="newItemName" type="text" placeholder="e.g. Acme"></div>
+        <div><label for="newItemDescription">Item name / details</label><input id="newItemDescription" type="text" placeholder="e.g. Extension cord"></div>
+        <div class="full"><label for="newItemImage">Picture (optional)</label><input id="newItemImage" type="file" accept="image/*"></div>
+        <div class="full"><button id="addItem" type="button">Add item</button></div>
+      </div>
+      <h3>Delete an item</h3>
+      <div class="row">
+        <select id="deleteItemSelect" aria-label="Select item to delete"></select>
+        <button id="deleteItem" class="danger" type="button">Delete item</button>
+      </div>
+      <h3>Import or export data</h3>
+      <div class="admin-grid">
+        <div class="full"><label for="importFile">Import an existing JSON backup</label><input id="importFile" type="file" accept=".json,application/json"></div>
+        <div><button id="importData" class="secondary" type="button">Import JSON</button></div>
+        <div><button id="exportData" class="secondary" type="button">Export saved data (JSON)</button></div>
+        <div class="full"><button id="adminLogout" class="secondary" type="button">Sign out</button></div>
+      </div>
+      <p class="muted">Import replaces the shared inventory and entries. Export regularly to keep a backup.</p>
+    </div>
+  </section>
+
+  <section class="panel" aria-labelledby="qr-heading">
+    <h2 id="qr-heading">Share this page with a QR code</h2>
+    <p class="muted">After this page is published, enter its web address below to make a QR code.</p>
+    <label for="pageUrl">Published webpage address</label>
+    <input id="pageUrl" type="url" placeholder="https://example.netlify.app" inputmode="url">
+    <button id="makeQr" type="button" style="margin-top:10px">Create QR code</button>
+    <div id="qr" aria-live="polite"></div>
+  </section>
+  <p class="muted">Shared data is stored centrally as one JSON document using Netlify Blobs. Anyone with the link can view and submit inventory entries. Only an authenticated administrator can add, delete, or import inventory items.</p>
+</main>
+<script src="inventory_tracker.js"></script>
+</body>
+</html>
